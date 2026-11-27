@@ -379,3 +379,20 @@ p { margin: 0 0 1rem; }
 .resume-card img { width: 100%; height: auto; }
 .resume-card:hover { box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 0 2px var(--accent); }
 @media (max-width: 900px) { .resume-grid { grid-template-columns: 1fr; } }
+
+/* contact form (React) */
+.contact-form { max-width: 560px; margin: 2.2rem auto; text-align: left; }
+.contact-form h3 { margin: 0 0 1rem; text-align: center; font-size: 1.15rem; }
+.contact-form label { display: block; margin: 0 0 .35rem; font-weight: 600; font-size: .95rem; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+.contact-form textarea { resize: vertical; }
+.contact-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.contact-form [aria-invalid="true"] { border-color: var(--accent-2); }
+.cf-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .9rem; margin-bottom: .9rem; }
+.cf-count { margin: .3rem 0 0; color: var(--muted); font: .8rem var(--mono); text-align: right; }
+.cf-error { margin: .3rem 0 0; color: var(--accent-2); font-size: .9rem; font-weight: 600; }
+.contact-form .btn { display: flex; justify-content: center; width: 100%; margin-top: 1rem; }
+.contact-form .btn:disabled { opacity: .6; cursor: default; }
+.cf-status { margin: .8rem 0 0; color: var(--muted); font-size: .95rem; text-align: center; }
+.cf-status:empty { display: none; }
+@media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; } }

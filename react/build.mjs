@@ -1,4 +1,4 @@
-// Builds the two React sections of the portfolio:
+// Builds the React sections of the portfolio:
 //   1. bundles src/islands.jsx into ../js/islands.js (what the browser loads)
 //   2. renders the same components to HTML and writes it into ../index.html, so the page
 //      is complete before any JavaScript runs (good for search engines and slow phones)
@@ -29,7 +29,7 @@ await build({
 
 const server = await createServer({ root: here, configFile: false, plugins: [react()], appType: 'custom', server: { middlewareMode: true }, logLevel: 'error' });
 let html = readFileSync(indexPath, 'utf8');
-for (const [name, file, id] of [['skills', '/src/Skills.jsx', 'skills-root'], ['projects', '/src/Projects.jsx', 'projects-root']]) {
+for (const [name, file, id] of [['skills', '/src/Skills.jsx', 'skills-root'], ['projects', '/src/Projects.jsx', 'projects-root'], ['contact', '/src/Contact.jsx', 'contact-root']]) {
   const mod = await server.ssrLoadModule(file);
   const markup = `<div id="${id}">${renderToString(createElement(mod.default))}</div>`;
   const re = new RegExp(String.raw`(<!--island:${name}-->)[\s\S]*?(<!--/island:${name}-->)`);
